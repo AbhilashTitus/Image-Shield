@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImageShield - Advanced Image Safety & Forensic Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="ph-fill ph-shield-check"></i>
+            <span>ImageShield</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Scanner</a>
+            <a href="how-it-works.html">How it Works</a>
+            <a href="about.html">About</a>
+        </div>
+        <a href="documentation.html" class="btn-secondary">Documentation</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">Rule-Based Forensic Analysis</div>
+            <h1>Is Your Image Safe?<br><span>Verify Before You Trust.</span></h1>
+            <p>Detect hidden threats, metadata anomalies, and structural modifications without relying on black-box AI.
+                Transparent, fast, and secure.</p>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-container">
+        <div class="upload-card" id="drop-zone">
+            <div class="upload-icon">
+                <i class="ph-duotone ph-cloud-arrow-up"></i>
+            </div>
+            <h3>Drag & Drop your image here</h3>
+            <p>Supports JPG, PNG, WEBP. Max size 10MB.</p>
+            <input type="file" id="file-input" hidden accept="image/*">
+            <button class="btn-primary" onclick="document.getElementById('file-input').click()">Browse Files</button>
+        </div>
+
+        <!-- File Preview (Hidden initially) -->
+        <div class="file-preview" id="file-preview" style="display: none;">
+            <div class="file-info">
+                <div class="file-icon"><i class="ph-fill ph-file-image"></i></div>
+                <div class="file-details">
+                    <span id="filename">image.jpg</span>
+                    <span id="filesize">2.4 MB</span>
+                </div>
+                <button class="btn-icon" id="remove-file"><i class="ph-bold ph-x"></i></button>
+            </div>
+            <button class="btn-primary full-width" id="scan-btn">
+                <i class="ph-bold ph-scan"></i> Start Forensic Scan
+            </button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="feature-card">
+            <div class="icon-box blue"><i class="ph-duotone ph-magnifying-glass"></i></div>
+            <h3>Metadata Analysis</h3>
+            <p>Inspects EXIF/IPTC data for suspicious software tags or editing history.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-box purple"><i class="ph-duotone ph-fingerprint"></i></div>
+            <h3>File Integrity</h3>
+            <p>Validates magic numbers against file extensions to stop spoofing.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-box green"><i class="ph-duotone ph-detective"></i></div>
+            <h3>Stego Detection</h3>
+            <p>Analyzes pixel entropy and EOF data to spot hidden payloads.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 ImageShield Project. Created for MCA Project Presentation</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

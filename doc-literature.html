@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literature Review - ImageShield</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        .doc-content {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .doc-content h2,
+        .doc-content h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .doc-content p,
+        .doc-content li {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .doc-content ul {
+            padding-left: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="ph-fill ph-shield-check"></i>
+            <span>ImageShield</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Scanner</a>
+            <a href="how-it-works.html">How it Works</a>
+            <a href="about.html">About</a>
+        </div>
+        <a href="documentation.html" class="btn-secondary active">Documentation</a>
+    </nav>
+
+    <div class="result-container" style="margin-top: 3rem;">
+        <a href="documentation.html" class="back-link"><i class="ph-bold ph-arrow-left"></i> Back to Documentation</a>
+
+        <article class="doc-content">
+            <h1>Literature Review & Background Study</h1>
+            <p style="border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 2rem;">Project: Image
+                Safety Analysis Web Application (Rule-Based)</p>
+
+            <h3>1. Introduction</h3>
+            <p>With the exponential rise in digital media usage, images have become a primary vector for cyber threats,
+                including steganography (hidden data), malware embedding, and metadata manipulation. Standard antivirus
+                software often relies on signature matching, which may fail against novel or slightly modified
+                image-based threats. This project proposes a <strong>deterministic, rule-based Image Safety Analysis Web
+                    Application</strong> that inspects file integrity, metadata, and statistical properties to assess
+                risk without relying on opaque Machine Learning models.</p>
+
+            <h3>2. Existing Systems & Limitations</h3>
+
+            <h4>2.1. Traditional Antivirus Software</h4>
+            <ul>
+                <li><strong>Approach:</strong> Signature-based detection (comparing file hashes against a database of
+                    known malware).</li>
+                <li><strong>Limitation:</strong> Ineffective against "zero-day" exploits or steganographically modified
+                    images where the malicious payload is hidden properties, not known signatures.</li>
+            </ul>
+
+            <h4>2.2. Machine Learning (ML) Based Steganalysis</h4>
+            <ul>
+                <li><strong>Approach:</strong> Convolutional Neural Networks (CNNs) trained to detect noise anomalies.
+                </li>
+                <li><strong>Limitation:</strong> "Black box" nature makes it difficult to explain <em>why</em> an image
+                    was flagged. prone to false positives on high-frequency operational images (e.g., HDR photography).
+                    heavy computational resources required.</li>
+            </ul>
+
+            <h4>2.3. Manual Forensic Tools (e.g., ExifTool, Hex Editors)</h4>
+            <ul>
+                <li><strong>Approach:</strong> Deep manual inspection of file headers and hex code.</li>
+                <li><strong>Limitation:</strong> Requires expert knowledge; not accessible to average users or automated
+                    web workflows.</li>
+            </ul>
+
+            <h3>3. Problem Statement</h3>
+            <p>There is a lack of accessible, transparent, and explainable tools for detecting "suspicious" images—those
+                that may not contain known malware (and thus bypass antivirus) but exhibit structural anomalies
+                indicative of tampering or hidden payloads.</p>
+
+            <h3>4. Proposed System</h3>
+            <p>The proposed <strong>Image Safety Analysis Web Application</strong> fills this gap by utilizing a
+                <strong>heuristic, rule-based approach</strong>. Instead of guessing probability (ML), it checks
+                definitive facts:</p>
+            <ul>
+                <li><strong>File Consistency:</strong> Does the file header match the extension?</li>
+                <li><strong>Structural Integrity:</strong> Is there data appended after the End of File (EOF) marker?
+                </li>
+                <li><strong>Metadata Hygiene:</strong> Are there suspicious software tags or unusually large EXIF
+                    blocks?</li>
+                <li><strong>Statistical Anomalies:</strong> Does the pixel entropy suggest randomization (encryption)?
+                </li>
+            </ul>
+
+            <h3>5. Conclusion</h3>
+            <p>The background study confirms that while advanced tools exist, a lightweight, web-based, and explainable
+                forensic tool is a necessary addition to the cybersecurity toolkit.</p>
+        </article>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ImageShield Project. Created for MCA Project Presentation</p>
+    </footer>
+
+</body>
+
+</html>

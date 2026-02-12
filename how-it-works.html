@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How it Works - ImageShield</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="ph-fill ph-shield-check"></i>
+            <span>ImageShield</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Scanner</a>
+            <a href="how-it-works.html" class="active">How it Works</a>
+            <a href="about.html">About</a>
+        </div>
+        <a href="documentation.html" class="btn-secondary">Documentation</a>
+    </nav>
+
+    <div class="hero" style="padding-bottom: 2rem;">
+        <div class="hero-content">
+            <div class="badge">Technical Breakdown</div>
+            <h1>The Forensic Process</h1>
+            <p>ImageShield uses a deterministic, rule-based engine to analyze images layer by layer. No black-box AI —
+                just pure algorithmic verification.</p>
+        </div>
+    </div>
+
+    <!-- Process Steps -->
+    <section class="result-container">
+
+        <div class="details-section">
+            <h3><i class="ph-duotone ph-number-circle-one"></i> Step 1: File Integrity Validation</h3>
+            <div class="indicator-item low">
+                <div class="ind-icon"><i class="ph-bold ph-file-code"></i></div>
+                <div class="ind-content">
+                    <h4>Magic Number Construction</h4>
+                    <p>We read the first few bytes (hex signature) of the file to determine its true format (e.g.,
+                        <code>FF D8 FF</code> for JPEG). If this contradicts the file extension, it's immediately
+                        flagged as a potential camouflage attack.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="details-section">
+            <h3><i class="ph-duotone ph-number-circle-two"></i> Step 2: Metadata Inspection</h3>
+            <div class="indicator-item low">
+                <div class="ind-icon"><i class="ph-bold ph-list-magnifying-glass"></i></div>
+                <div class="ind-content">
+                    <h4>EXIF & IPTC Parsing</h4>
+                    <p>We extract hidden metadata tags. We look for:</p>
+                    <ul style="margin-left: 20px; color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">
+                        <li>Suspicious <code>Software</code> tags (e.g., known hacking tools).</li>
+                        <li>GPS coordinates (Privacy risk).</li>
+                        <li>Thumbnail inconsistencies (Old thumbnail in edited image).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="details-section">
+            <h3><i class="ph-duotone ph-number-circle-three"></i> Step 3: Steganography Detection</h3>
+            <div class="indicator-item low">
+                <div class="ind-icon"><i class="ph-bold ph-chart-bar"></i></div>
+                <div class="ind-content">
+                    <h4>Statistical Entropy Analysis</h4>
+                    <p>We calculate the randomness (entropy) of the pixel data. Normal images have predictable patterns.
+                        encrypted/hidden data looks like high-entropy noise. High entropy scores trigger a warning.</p>
+                    <p style="margin-top: 10px;"><strong>EOF Check:</strong> We also scan for data appended
+                        <em>after</em> the image's End-Of-File marker, a common technique for hiding malware payloads.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 ImageShield Project. Created for MCA Project Presentation</p>
+    </footer>
+
+</body>
+
+</html>
